@@ -1,16 +1,8 @@
 # Soğuk Zincir Takip Sistemi
 
-Aşı, ilaç ve gıda taşıyan araçların sıcaklığını takip edip bozulma riski olan sevkiyatları bulan bir **MySQL veri tabanı** projesi.
+Aşı, ilaç ve gıda sevkiyatlarının sıcaklığını takip eden MySQL veri tabanı. Sıcaklık sınırı aşılınca trigger otomatik alarm oluşturur.
 
-Doğuş Üniversitesi MYO – Bilgisayar Programcılığı, **Veri Tabanı Yönetim Sistemleri** dersi projesi.
-
-## Nasıl çalışır?
-
-1. Araç, depodan ürünlerle yola çıkar.
-2. Araçtaki sensörün sıcaklık ölçümleri `olcumler` tablosuna kaydedilir.
-3. Ölçüm, taşınan ürünlerin izin verilen aralığının dışındaysa trigger otomatik alarm oluşturur.
-
-Sensör verileri örnektir, gerçek cihaz bağlantısı yoktur.
+Doğuş Üniversitesi MYO, Veri Tabanı Yönetim Sistemleri dersi projesi. Veriler örnektir.
 
 ## ER diyagramı
 
@@ -97,26 +89,6 @@ erDiagram
     }
 ```
 
-## Normalizasyon
-
-- **1NF:** Her hücrede tek değer vardır. Bir sevkiyatın ürünleri virgülle yazılmaz, `sevkiyat_urunleri` tablosunda ayrı satırlarda tutulur.
-- **2NF:** `sevkiyat_urunleri` tablosundaki `miktar`, anahtarın tamamına (sevkiyat + ürün) bağlıdır. Yalnızca ürüne bağlı bilgiler `urunler` tablosundadır.
-- **3NF:** Sıcaklık sınırları ürüne değil ürün türüne bağlı olduğu için `urun_turleri` tablosuna ayrılmıştır.
-
-## Dosyalar
-
-| Dosya | İçerik |
-|---|---|
-| `sql/01_tablolar.sql` | Veri tabanı ve 10 tablo |
-| `sql/02_view_trigger.sql` | 1 view, 2 trigger |
-| `sql/03_ornek_veriler.sql` | Örnek veriler |
-| `sql/04_temel_30_sorgu.sql` | 30 temel sorgu |
-| `sql/05_rapor_sorgulari.sql` | 8 rapor sorgusu |
-| `sql/06_fonksiyon_prosedur.sql` | 1 fonksiyon, 1 saklı yordam |
-| `sql/07_trigger_testi.sql` | Alarm trigger'ının testi |
-
 ## Çalıştırma
 
-MySQL Workbench'te (MySQL 8) dosyaları **numara sırasıyla** açıp çalıştırın.
-
-`01_tablolar.sql` yalnızca `soguk_zincir` veri tabanını silip baştan kurar.
+`sql` klasöründeki dosyalar MySQL 8'de numara sırasıyla çalıştırılır. `01_tablolar.sql` varsa eski `soguk_zincir` veri tabanını silip yeniden kurar.

@@ -1,14 +1,9 @@
--- SOĞUK ZİNCİR TAKİP SİSTEMİ
--- 1. adım: veritabanı ve tablolar
--- DİKKAT: Tekrar çalıştırılırsa soguk_zincir veritabanını silip baştan kurar.
-
 SET NAMES utf8mb4;
 
 DROP DATABASE IF EXISTS soguk_zincir;
 CREATE DATABASE soguk_zincir CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 USE soguk_zincir;
 
--- Sıcaklık sınırları ürüne değil ürün türüne bağlıdır (3NF).
 CREATE TABLE urun_turleri (
     tur_id       INT AUTO_INCREMENT PRIMARY KEY,
     tur_adi      VARCHAR(50)  NOT NULL UNIQUE,
@@ -37,8 +32,6 @@ CREATE TABLE araclar (
     model   VARCHAR(50) NOT NULL
 );
 
--- depo_id boş olabilir: yeni sürücü henüz bir depoya atanmamış olabilir.
--- Yaş saklanmaz, doğum tarihinden hesaplanır.
 CREATE TABLE suruculer (
     surucu_id    INT AUTO_INCREMENT PRIMARY KEY,
     ad_soyad     VARCHAR(100) NOT NULL,
@@ -48,7 +41,6 @@ CREATE TABLE suruculer (
     FOREIGN KEY (depo_id) REFERENCES depolar(depo_id)
 );
 
--- Bir araçta birden fazla sensör olabilir (1:N).
 CREATE TABLE sensorler (
     sensor_id INT AUTO_INCREMENT PRIMARY KEY,
     seri_no   VARCHAR(20) NOT NULL UNIQUE,
@@ -57,8 +49,6 @@ CREATE TABLE sensorler (
     FOREIGN KEY (arac_id) REFERENCES araclar(arac_id)
 );
 
--- depolar tablosuna iki kez bağlanır: çıkış deposu ve varış deposu.
--- varis_zamani teslimata kadar NULL, mesafe_km yola çıkana kadar 0'dır.
 CREATE TABLE sevkiyatlar (
     sevkiyat_id   INT AUTO_INCREMENT PRIMARY KEY,
     arac_id       INT      NOT NULL,
@@ -79,7 +69,6 @@ CREATE TABLE sevkiyatlar (
     CHECK (mesafe_km >= 0 AND yakit_litre >= 0)
 );
 
--- Ara tablo: bir sevkiyatta çok ürün, bir ürün çok sevkiyatta olabilir (N:M).
 CREATE TABLE sevkiyat_urunleri (
     sevkiyat_id INT NOT NULL,
     urun_id     INT NOT NULL,
@@ -101,8 +90,6 @@ CREATE TABLE olcumler (
     FOREIGN KEY (sevkiyat_id) REFERENCES sevkiyatlar(sevkiyat_id)
 );
 
--- Bir ölçüm en fazla bir alarm üretir, bu yüzden olcum_id UNIQUE.
--- Bu tabloyu elle değil, 02 numaralı dosyadaki trigger doldurur.
 CREATE TABLE alarmlar (
     alarm_id   INT AUTO_INCREMENT PRIMARY KEY,
     olcum_id   INT NOT NULL UNIQUE,

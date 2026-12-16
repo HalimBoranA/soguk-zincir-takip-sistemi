@@ -1,12 +1,6 @@
--- 2. adım: görünüm (view) ve tetikleyiciler (trigger)
--- Örnek verilerden ÖNCE çalıştırılmalıdır, çünkü alarmları trigger oluşturur.
-
 SET NAMES utf8mb4;
 USE soguk_zincir;
 
--- Her sevkiyatın izin verilen sıcaklık aralığı.
--- Birden fazla ürün türü varsa hepsine uyan ortak aralık alınır:
--- alt sınırların en büyüğü, üst sınırların en küçüğü.
 CREATE OR REPLACE VIEW sevkiyat_sinirlari AS
 SELECT su.sevkiyat_id,
        MAX(t.min_sicaklik) AS alt_sinir,
@@ -21,7 +15,6 @@ DROP TRIGGER IF EXISTS olcumler_after_insert;
 
 DELIMITER //
 
--- Sensör, sevkiyatı taşıyan araca takılı değilse ölçümü reddeder.
 CREATE TRIGGER olcumler_before_insert
 BEFORE INSERT ON olcumler
 FOR EACH ROW
@@ -38,7 +31,6 @@ BEGIN
     END IF;
 END//
 
--- Ölçüm izin verilen aralığın dışındaysa otomatik alarm oluşturur.
 CREATE TRIGGER olcumler_after_insert
 AFTER INSERT ON olcumler
 FOR EACH ROW
