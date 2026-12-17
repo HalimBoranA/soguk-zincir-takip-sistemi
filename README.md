@@ -92,3 +92,9 @@ erDiagram
 ## Çalıştırma
 
 `sql` klasöründeki dosyalar MySQL 8'de numara sırasıyla çalıştırılır. `01_tablolar.sql` varsa eski `soguk_zincir` veri tabanını silip yeniden kurar.
+
+## Uygulama
+
+`uygulama/SogukZincirUygulama.sln` dosyası Visual Studio ile açılıp F5 ile çalıştırılır. C# Windows Forms (.NET Framework 4.7.2) ile yazılmıştır. Önce veri tabanı kurulmalıdır; giriş ekranında MySQL bağlantı bilgileri girilir.
+
+Ekranlar: Ana Menü, Sevkiyatlar, Ölçüm Ekle, Alarmlar, Raporlar.
